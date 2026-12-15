@@ -8,17 +8,10 @@
 </head>
 <body>
     <header>
-        <span class="badge">ZIMNÁ EDÍCIA • HOZKO BARBER</span>
         <h1>HOZKO BARBER</h1>
-        <p>Čistý fade, ostré línie a poctivá starostlivosť o bradu</p>
+        <p>Precízny strih, fade a starostlivosť o bradu</p>
         <a href="https://www.instagram.com/hozko_barber/" target="_blank" class="btn">Rezervovať cez Instagram</a>
     </header>
-
-    <section class="card-box">
-        <h2>Rýchly tip od Hozka</h2>
-        <p id="tip-text">V zime potrebuje brada olej alebo balzam každý deň, aby nepichala a nevysušovala sa.</p>
-        <button type="button" id="next-tip-btn" class="btn-secondary">Ďalší tip (<span id="tip-counter">1 / 4</span>)</button>
-    </section>
 
     <section id="sluzby">
         <h2>Cenník služieb</h2>
@@ -32,27 +25,8 @@
 
     <section id="kontakt">
         <h2>Kontakt & Sociálne siete</h2>
-        <p>Pozri najnovšie premeny a napíš správu pre termín:</p>
+        <p>Sleduj najnovšie strihy na Instagrame:</p>
         <a href="https://www.instagram.com/hozko_barber/" target="_blank">@hozko_barber</a>
     </section>
-
-    <script>
-        const tips = [
-            "V zime potrebuje brada olej alebo balzam každý deň, aby nepichala a nevysušovala sa.",
-            "Na udržiavanie čistého fade-u alebo kontúr okolo uší a krku je ideálna návšteva každé 2 až 3 týždne.",
-            "Pred strihom príď s čistými vlasmi bez ťažkého vosku alebo gélu – výsledný tvar bude presnejší.",
-            "Pri výbere strihu sa pozri na tvar tváre a hustotu vlasov – radi ti odporučíme dĺžku, ktorá ti sadne."
-        ];
-        let index = 0;
-        const tipText = document.getElementById("tip-text");
-        const tipCounter = document.getElementById("tip-counter");
-        const btn = document.getElementById("next-tip-btn");
-
-        btn.addEventListener("click", () => {
-            index = (index + 1) % tips.length;
-            tipText.textContent = tips[index];
-            tipCounter.textContent = `${index + 1} / ${tips.length}`;
-        });
-    </script>
 </body>
 </html>
