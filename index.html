@@ -7,6 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="page-background" aria-hidden="true">
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="pozadie.mp4" type="video/mp4">
+        </video>
+    </div>
+
     <nav class="topbar">
         <a href="#domov" class="logo-box" id="nav-home-logo">HB</a>
         <div class="nav-links">
@@ -140,6 +146,18 @@
     </section>
 
     <script>
+        const backgroundVideo = document.querySelector(".bg-video");
+
+        function updateBackgroundVideo() {
+            const hasFrame = backgroundVideo.videoWidth > 0
+                && backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+            backgroundVideo.classList.toggle("is-visible", hasFrame);
+        }
+
+        backgroundVideo.addEventListener("loadeddata", updateBackgroundVideo);
+        backgroundVideo.addEventListener("playing", updateBackgroundVideo);
+        updateBackgroundVideo();
+
         const mainView = document.getElementById("main-view");
         const wizard = document.getElementById("booking-wizard");
         const backBtn = document.getElementById("back-btn");
@@ -326,7 +344,5 @@
 
         document.getElementById("return-home-btn").addEventListener("click", closeWizard);
     </script>
-</body><video class="bg-video" autoplay muted loop playsinline>
-  <source src="pozadie.mp4" type="video/mp4">
-</video>
+</body>
 </html>
