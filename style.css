@@ -6,6 +6,29 @@ body {
     font-family: "Trebuchet MS", Arial, sans-serif;
     background-color: #161616;
     color: #ffffff;
+    isolation: isolate;
+}
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at center, #232323 0%, #141414 75%);
+}
+.bg-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+}
+.bg-video.is-visible {
+    opacity: 0.35;
+}
+@media (prefers-reduced-motion: reduce) {
+    .bg-video {
+        display: none;
+    }
 }
 .topbar {
     position: fixed;
@@ -56,7 +79,6 @@ body {
     text-align: center;
     padding: 80px 20px 40px;
     box-sizing: border-box;
-    background: radial-gradient(circle at center, #232323 0%, #141414 75%);
 }
 .kicker {
     font-size: 0.72rem;
@@ -119,7 +141,7 @@ h1 {
     min-height: 100vh;
     padding: 110px 20px 60px;
     box-sizing: border-box;
-    background-color: #161616;
+    background-color: rgba(22, 22, 22, 0.45);
 }
 .wizard-container {
     max-width: 620px;
@@ -395,13 +417,4 @@ h1 {
     .time-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-}.bg-video {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-  pointer-events: none;
 }
