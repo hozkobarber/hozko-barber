@@ -3,101 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HOZKO BARBER | Domov</title>
+    <title>HOZKO BARBER | Rezervácia</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav class="topbar">
-        <a href="#domov" class="logo-box">HB</a>
+        <a href="#domov" class="logo-box" id="nav-home-logo">HB</a>
         <div class="nav-links">
-            <a href="#domov">DOMOV</a>
-            <a href="#rezervacia">REZERVÁCIA</a>
-            <a href="#kontakt">KONTAKT</a>
+            <a href="#domov" id="nav-home">DOMOV</a>
+            <a href="#rezervacia" id="nav-book">REZERVÁCIA</a>
+            <a href="#kontakt" id="nav-contact">KONTAKT</a>
         </div>
     </nav>
 
-    <header id="domov" class="hero">
-        <span class="kicker">BARBER SHOP</span>
-        <h1>HOZKO<br>BARBER</h1>
-        <p class="subline">PRECÍZNY STRIH & BRADA</p>
-        <a href="#rezervacia" class="hero-btn">REZERVOVAŤ SA</a>
-    </header>
+    <div id="main-view">
+        <header id="domov" class="hero">
+            <span class="kicker">BARBER SHOP</span>
+            <h1>HOZKO<br>BARBER</h1>
+            <p class="subline">PRECÍZNY STRIH & BRADA</p>
+            <button type="button" id="start-booking-btn" class="hero-btn">REZERVOVAŤ SA</button>
+        </header>
 
-    <section id="rezervacia" class="section">
-        <h2>Rezervácia</h2>
-        <form id="booking-form" class="booking-box">
-            <label for="service">Služba</label>
-            <select id="service" required>
-                <option value="Klasický strih">Klasický strih</option>
-                <option value="Skin Fade">Skin Fade</option>
-                <option value="Úprava brady">Úprava brady</option>
-                <option value="Komplet (Vlasy + Brada)">Komplet (Vlasy + Brada)</option>
-            </select>
+        <section id="kontakt" class="section">
+            <h2>Kontakt</h2>
+            <p>Instagram: <a href="https://www.instagram.com/hozko_barber/" target="_blank">@hozko_barber</a></p>
+        </section>
+    </div>
 
-            <div class="row">
-                <div>
-                    <label for="date">Dátum</label>
-                    <input type="date" id="date" required>
+    <section id="booking-wizard" class="wizard-wrapper hidden">
+        <div class="wizard-container">
+            <div class="stepper" id="stepper">
+                <div class="step-item active" data-step="1">
+                    <div class="step-bar"></div>
+                    <span class="step-num">01</span>
+                    <span class="step-label">SERVICE</span>
                 </div>
-                <div>
-                    <label for="time">Čas</label>
-                    <select id="time" required>
-                        <option value="09:00">09:00</option>
-                        <option value="10:00">10:00</option>
-                        <option value="11:00">11:00</option>
-                        <option value="13:00">13:00</option>
-                        <option value="14:00">14:00</option>
-                        <option value="15:00">15:00</option>
-                        <option value="16:00">16:00</option>
-                        <option value="17:00">17:00</option>
-                        <option value="18:00">18:00</option>
-                    </select>
+                <div class="step-item" data-step="2">
+                    <div class="step-bar"></div>
+                    <span class="step-num">02</span>
+                    <span class="step-label">DATE</span>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-bar"></div>
+                    <span class="step-num">03</span>
+                    <span class="step-label">TIME</span>
+                </div>
+                <div class="step-item" data-step="4">
+                    <div class="step-bar"></div>
+                    <span class="step-num">04</span>
+                    <span class="step-label">DETAILS</span>
+                </div>
+                <div class="step-item" data-step="5">
+                    <div class="step-bar"></div>
+                    <span class="step-num">05</span>
+                    <span class="step-label">CONFIRM</span>
                 </div>
             </div>
 
-            <label for="name">Meno</label>
-            <input type="text" id="name" placeholder="Tvoje meno" required>
+            <button type="button" id="back-btn" class="back-btn">← SPÄŤ</button>
 
-            <label for="phone">Telefón</label>
-            <input type="tel" id="phone" placeholder="+421 900 000 000" required>
+            <!-- KROK 1: SERVICE -->
+            <div id="step-1" class="step-panel">
+                <div class="step-kicker">01 — SERVICE</div>
+                <h2>Vyber si službu</h2>
+                <div class="service-list">
+                    <button type="button" class="service-card" data-service="Strih">
+                        <span class="service-icon">💈</span>
+                        <span class="service-name">Strih</span>
+                    </button>
+                    <button type="button" class="service-card" data-service="Strih s nožnicami">
+                        <span class="service-icon">✂️</span>
+                        <span class="service-name">Strih s nožnicami</span>
+                    </button>
+                </div>
+            </div>
 
-            <button type="submit" class="hero-btn full-btn">POTVRDIŤ REZERVÁCIU</button>
-        </form>
+            <!-- KROK 2: DATE -->
+            <div id="step-2" class="step-panel hidden">
+                <div class="step-kicker">02 — DATE</div>
+                <h2>Vyber si dátum</h2>
+                <div id="date-strip" class="date-strip"></div>
+            </div>
 
-        <div id="booking-confirm" class="booking-confirm hidden">
-            <h3>Rezervácia zaznamenaná na stránke</h3>
-            <p id="confirm-details"></p>
+            <!-- KROK 3: TIME -->
+            <div id="step-3" class="step-panel hidden">
+                <div class="step-kicker">03 — TIME</div>
+                <h2 id="selected-date-heading">Dátum</h2>
+                <div id="time-grid" class="time-grid"></div>
+            </div>
+
+            <!-- KROK 4: DETAILS -->
+            <div id="step-4" class="step-panel hidden">
+                <div class="step-kicker">04 — DETAILS</div>
+                <h2>Tvoje údaje</h2>
+                <form id="details-form" class="details-form">
+                    <label for="f-name">MENO</label>
+                    <input type="text" id="f-name" placeholder="Tvoje meno" required>
+
+                    <label for="f-email">EMAIL</label>
+                    <input type="email" id="f-email" placeholder="tvoj@email.com" required>
+
+                    <label for="f-phone">TELEFÓNNE ČÍSLO</label>
+                    <input type="tel" id="f-phone" placeholder="+421" required>
+
+                    <label for="f-ig">INSTAGRAM</label>
+                    <input type="text" id="f-ig" placeholder="@tvoj_ucet">
+
+                    <label for="f-people">POČET ĽUDÍ NA TENTO TERMÍN</label>
+                    <select id="f-people">
+                        <option value="1 osoba">1 osoba</option>
+                        <option value="2 osoby">2 osoby</option>
+                        <option value="3 osoby">3 osoby</option>
+                    </select>
+                    <small class="hint">Ak prídete viacerí naraz, zapíšte sa všetci na jeden termín.</small>
+
+                    <label for="f-note">POZNÁMKA (NEPOVINNÉ)</label>
+                    <textarea id="f-note" rows="3" placeholder="napr. strih číslo 2 po stranách..."></textarea>
+
+                    <button type="submit" class="white-btn">POKRAČOVAŤ →</button>
+                </form>
+            </div>
+
+            <!-- KROK 5: CONFIRM -->
+            <div id="step-5" class="step-panel hidden">
+                <div class="step-kicker">05 — CONFIRM</div>
+                <h2>Potvrdenie rezervácie</h2>
+                <div id="confirm-summary" class="confirm-box"></div>
+                <button type="button" id="final-confirm-btn" class="white-btn">POTVRDIŤ REZERVÁCIU</button>
+                <div id="done-message" class="done-box hidden">
+                    <h3>Termín je potvrdený</h3>
+                    <p>Tvoja rezervácia u Hozko Barber bola uložená.</p>
+                    <button type="button" id="return-home-btn" class="back-btn">SPÄŤ NA DOMOV</button>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="kontakt" class="section">
-        <h2>Kontakt</h2>
-        <p>Instagram: <a href="https://www.instagram.com/hozko_barber/" target="_blank">@hozko_barber</a></p>
-    </section>
-
     <script>
-        const dateInput = document.getElementById("date");
-        const today = new Date().toISOString().split("T")[0];
-        dateInput.min = today;
-        dateInput.value = today;
+        const mainView = document.getElementById("main-view");
+        const wizard = document.getElementById("booking-wizard");
+        const backBtn = document.getElementById("back-btn");
+        const stepItems = document.querySelectorAll(".step-item");
+        const panels = [1, 2, 3, 4, 5].map(n => document.getElementById(`step-${n}`));
 
-        const form = document.getElementById("booking-form");
-        const confirmBox = document.getElementById("booking-confirm");
-        const confirmDetails = document.getElementById("confirm-details");
+        let currentStep = 1;
+        const booking = {
+            service: "",
+            dateISO: "",
+            dateLabel: "",
+            dateFullTitle: "",
+            time: "",
+            name: "",
+            email: "",
+            phone: "",
+            ig: "",
+            people: "1 osoba",
+            note: ""
+        };
 
-        form.addEventListener("submit", (e) => {
+        const dayShort = ["NE", "PO", "UT", "ST", "ŠT", "PI", "SO"];
+        const dayLong = ["Nedeľa", "Pondelok", "Utorok", "Streda", "Štvrtok", "Piatok", "Sobota"];
+        const slots = ["15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30"];
+
+        function getBookedSlots() {
+            try {
+                return JSON.parse(localStorage.getItem("hozkoBookedSlots") || "{}");
+            } catch {
+                return {};
+            }
+        }
+
+        function saveBookedSlot(dateISO, time) {
+            const data = getBookedSlots();
+            if (!data[dateISO]) data[dateISO] = [];
+            if (!data[dateISO].includes(time)) data[dateISO].push(time);
+            localStorage.setItem("hozkoBookedSlots", JSON.stringify(data));
+        }
+
+        function openWizard() {
+            mainView.classList.add("hidden");
+            wizard.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            goToStep(1);
+        }
+
+        function closeWizard() {
+            wizard.classList.add("hidden");
+            mainView.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goToStep(step) {
+            currentStep = step;
+            panels.forEach((p, idx) => {
+                p.classList.toggle("hidden", idx + 1 !== step);
+            });
+            stepItems.forEach((item, idx) => {
+                item.classList.toggle("active", idx + 1 <= step);
+            });
+            backBtn.textContent = step === 1 ? "← DOMOV" : "← SPÄŤ";
+        }
+
+        document.getElementById("start-booking-btn").addEventListener("click", openWizard);
+        document.getElementById("nav-book").addEventListener("click", (e) => {
             e.preventDefault();
-            const service = document.getElementById("service").value;
-            const date = document.getElementById("date").value;
-            const time = document.getElementById("time").value;
-            const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
-
-            const summary = `Služba: ${service} | Dátum: ${date} | Čas: ${time} | Meno: ${name} | Tel.: ${phone}`;
-            confirmDetails.textContent = summary;
-            confirmBox.classList.remove("hidden");
-            localStorage.setItem("hozkoLastBooking", summary);
+            openWizard();
         });
+        document.getElementById("nav-home").addEventListener("click", () => {
+            if (!mainView.classList.contains("hidden")) return;
+            closeWizard();
+        });
+        document.getElementById("nav-home-logo").addEventListener("click", () => {
+            if (!mainView.classList.contains("hidden")) return;
+            closeWizard();
+        });
+        document.getElementById("nav-contact").addEventListener("click", () => {
+            closeWizard();
+        });
+
+        backBtn.addEventListener("click", () => {
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            } else {
+                closeWizard();
+            }
+        });
+
+        // Krok 1: výber služby
+        document.querySelectorAll(".service-card").forEach(btn => {
+            btn.addEventListener("click", () => {
+                booking.service = btn.dataset.service;
+                renderDates();
+                goToStep(2);
+            });
+        });
+
+        // Krok 2: generovanie dní (najbližších 14 dní)
+        function renderDates() {
+            const strip = document.getElementById("date-strip");
+            strip.innerHTML = "";
+            const base = new Date();
+            for (let i = 0; i < 14; i++) {
+                const d = new Date(base);
+                d.setDate(base.getDate() + i);
+                const iso = d.toISOString().split("T")[0];
+                const shortDay = dayShort[d.getDay()];
+                const longDay = dayLong[d.getDay()];
+                const dateNum = `${d.getDate()}.${d.getMonth() + 1}.`;
+
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "date-card" + (booking.dateISO === iso ? " selected" : "");
+                card.innerHTML = `<span class="d-day">${shortDay}</span><span class="d-num">${dateNum}</span>`;
+                card.addEventListener("click", () => {
+                    booking.dateISO = iso;
+                    booking.dateLabel = `${shortDay} ${dateNum}`;
+                    booking.dateFullTitle = `${longDay}, ${dateNum}`;
+                    renderTimes();
+                    goToStep(3);
+                });
+                strip.appendChild(card);
+            }
+        }
+
+        // Krok 3: časy
+        function renderTimes() {
+            document.getElementById("selected-date-heading").textContent = booking.dateFullTitle;
+            const grid = document.getElementById("time-grid");
+            grid.innerHTML = "";
+            const booked = getBookedSlots()[booking.dateISO] || [];
+
+            slots.forEach(t => {
+                const isBooked = booked.includes(t);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "time-card" + (isBooked ? " booked" : "");
+                btn.disabled = isBooked;
+                btn.innerHTML = `<span class="t-val">${t}</span><span class="t-status">${isBooked ? "OBSADENÉ" : "VOĽNÉ"}</span>`;
+                if (!isBooked) {
+                    btn.addEventListener("click", () => {
+                        booking.time = t;
+                        goToStep(4);
+                    });
+                }
+                grid.appendChild(btn);
+            });
+        }
+
+        // Krok 4: formulár údajov
+        document.getElementById("details-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            booking.name = document.getElementById("f-name").value.trim();
+            booking.email = document.getElementById("f-email").value.trim();
+            booking.phone = document.getElementById("f-phone").value.trim();
+            booking.ig = document.getElementById("f-ig").value.trim();
+            booking.people = document.getElementById("f-people").value;
+            booking.note = document.getElementById("f-note").value.trim();
+
+            const summary = document.getElementById("confirm-summary");
+            summary.innerHTML = `
+                <div class="sum-row"><span>SLUŽBA</span><strong>${booking.service}</strong></div>
+                <div class="sum-row"><span>DÁTUM</span><strong>${booking.dateFullTitle}</strong></div>
+                <div class="sum-row"><span>ČAS</span><strong>${booking.time}</strong></div>
+                <div class="sum-row"><span>MENO</span><strong>${booking.name}</strong></div>
+                <div class="sum-row"><span>EMAIL</span><strong>${booking.email}</strong></div>
+                <div class="sum-row"><span>TELEFÓN</span><strong>${booking.phone}</strong></div>
+                ${booking.ig ? `<div class="sum-row"><span>INSTAGRAM</span><strong>${booking.ig}</strong></div>` : ""}
+                <div class="sum-row"><span>POČET ĽUDÍ</span><strong>${booking.people}</strong></div>
+                ${booking.note ? `<div class="sum-row"><span>POZNÁMKA</span><strong>${booking.note}</strong></div>` : ""}
+            `;
+            document.getElementById("final-confirm-btn").classList.remove("hidden");
+            document.getElementById("done-message").classList.add("hidden");
+            goToStep(5);
+        });
+
+        // Krok 5: potvrdenie
+        document.getElementById("final-confirm-btn").addEventListener("click", () => {
+            saveBookedSlot(booking.dateISO, booking.time);
+            document.getElementById("final-confirm-btn").classList.add("hidden");
+            document.getElementById("done-message").classList.remove("hidden");
+        });
+
+        document.getElementById("return-home-btn").addEventListener("click", closeWizard);
     </script>
 </body>
 </html>
