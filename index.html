@@ -10,7 +10,7 @@
     <header>
         <h1>HOZKO BARBER</h1>
         <p>Precízny strih, fade a starostlivosť o bradu</p>
-        <a href="https://www.instagram.com/hozko_barber/" target="_blank" class="btn">Rezervovať cez Instagram</a>
+        <a href="#rezervacia" class="btn">Rezervovať termín</a>
     </header>
 
     <section id="sluzby">
@@ -23,10 +23,99 @@
         </ul>
     </section>
 
+    <section id="rezervacia">
+        <h2>Online rezervácia</h2>
+        <form id="booking-form" class="booking-box">
+            <label for="service">Vyber službu</label>
+            <select id="service" required>
+                <option value="Klasický strih (15 €)">Klasický strih – 15 €</option>
+                <option value="Skin Fade (17 €)">Skin Fade – 17 €</option>
+                <option value="Úprava brady - Hot Towel (12 €)">Úprava brady (Hot Towel) – 12 €</option>
+                <option value="Komplet Vlasy + Brada (25 €)">Komplet (Vlasy + Brada) – 25 €</option>
+            </select>
+
+            <div class="row">
+                <div>
+                    <label for="date">Dátum</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div>
+                    <label for="time">Čas</label>
+                    <select id="time" required>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="name">Tvoje meno</label>
+            <input type="text" id="name" placeholder="Napr. Marek" required>
+
+            <label for="phone">Telefónne číslo</label>
+            <input type="tel" id="phone" placeholder="+421 900 000 000" required>
+
+            <button type="submit" class="btn full-btn">Pripraviť rezerváciu</button>
+        </form>
+
+        <div id="booking-result" class="booking-result hidden">
+            <h3>Rezervácia pripravená</h3>
+            <p id="summary-text"></p>
+            <div class="action-buttons">
+                <button type="button" id="copy-btn" class="btn-outline">1. Skopírovať správu</button>
+                <a href="https://ig.me/m/hozko_barber" target="_blank" class="btn">2. Odoslať na Instagram DM</a>
+            </div>
+            <small id="copy-status"></small>
+        </div>
+    </section>
+
     <section id="kontakt">
         <h2>Kontakt & Sociálne siete</h2>
         <p>Sleduj najnovšie strihy na Instagrame:</p>
         <a href="https://www.instagram.com/hozko_barber/" target="_blank">@hozko_barber</a>
     </section>
+
+    <script>
+        const dateInput = document.getElementById("date");
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.min = today;
+        dateInput.value = today;
+
+        const form = document.getElementById("booking-form");
+        const resultBox = document.getElementById("booking-result");
+        const summaryText = document.getElementById("summary-text");
+        const copyBtn = document.getElementById("copy-btn");
+        const copyStatus = document.getElementById("copy-status");
+        let generatedMessage = "";
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const service = document.getElementById("service").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+
+            generatedMessage = `Ahoj Hozko Barber, chcem si rezervovať termín:\n• Služba: ${service}\n• Dátum a čas: ${date} o ${time}\n• Meno: ${name}\n• Tel.: ${phone}`;
+            summaryText.innerText = generatedMessage;
+            resultBox.classList.remove("hidden");
+            copyStatus.textContent = "";
+        });
+
+        copyBtn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(generatedMessage);
+                copyStatus.textContent = "Správa skopírovaná! Teraz klikni na Odoslať na Instagram DM a vlož ju (Ctrl+V / Prilepiť).";
+            } catch {
+                copyStatus.textContent = "Označ text vyššie, skopíruj ho a pošli na @hozko_barber.";
+            }
+        });
+    </script>
 </body>
 </html>
