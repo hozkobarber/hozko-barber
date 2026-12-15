@@ -92,24 +92,88 @@ h1 {
     letter-spacing: 2px;
     text-transform: uppercase;
     border-radius: 3px;
+    border: none;
+    cursor: pointer;
 }
 .hero-btn:hover {
     background-color: #c81e2a;
 }
 .section {
-    max-width: 700px;
+    max-width: 600px;
     margin: 0 auto;
-    padding: 90px 24px;
+    padding: 80px 24px;
     text-align: center;
 }
 .section h2 {
     color: #e12d39;
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 14px;
+    margin-bottom: 20px;
+}
+.booking-box {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: #1c1c1c;
+    border: 1px solid #2e2e2e;
+    border-radius: 4px;
+    text-align: left;
+}
+.booking-box label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #d0d0d0;
+}
+.booking-box input,
+.booking-box select {
+    width: 100%;
+    padding: 11px;
+    background-color: #141414;
+    border: 1px solid #383838;
+    border-radius: 3px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+.row {
+    display: flex;
+    gap: 12px;
+}
+.row > div {
+    flex: 1;
+}
+.full-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+.booking-confirm {
+    max-width: 440px;
+    margin: 20px auto 0;
+    padding: 18px;
+    background-color: #1c1c1c;
+    border: 1px solid #e12d39;
+    border-radius: 4px;
+}
+.booking-confirm h3 {
+    margin: 0 0 8px;
+    color: #e12d39;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+.booking-confirm p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #e6e6e6;
 }
 .section a:not(.hero-btn) {
     color: #e12d39;
+}
+.hidden {
+    display: none;
 }
 @media (max-width: 600px) {
     .topbar {

@@ -25,13 +25,79 @@
 
     <section id="rezervacia" class="section">
         <h2>Rezervácia</h2>
-        <p>Termíny riešime rýchlo cez Instagram alebo správou.</p>
-        <a href="https://ig.me/m/hozko_barber" target="_blank" class="hero-btn">NAPÍSAŤ NA INSTAGRAM</a>
+        <form id="booking-form" class="booking-box">
+            <label for="service">Služba</label>
+            <select id="service" required>
+                <option value="Klasický strih">Klasický strih</option>
+                <option value="Skin Fade">Skin Fade</option>
+                <option value="Úprava brady">Úprava brady</option>
+                <option value="Komplet (Vlasy + Brada)">Komplet (Vlasy + Brada)</option>
+            </select>
+
+            <div class="row">
+                <div>
+                    <label for="date">Dátum</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div>
+                    <label for="time">Čas</label>
+                    <select id="time" required>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="name">Meno</label>
+            <input type="text" id="name" placeholder="Tvoje meno" required>
+
+            <label for="phone">Telefón</label>
+            <input type="tel" id="phone" placeholder="+421 900 000 000" required>
+
+            <button type="submit" class="hero-btn full-btn">POTVRDIŤ REZERVÁCIU</button>
+        </form>
+
+        <div id="booking-confirm" class="booking-confirm hidden">
+            <h3>Rezervácia zaznamenaná na stránke</h3>
+            <p id="confirm-details"></p>
+        </div>
     </section>
 
     <section id="kontakt" class="section">
         <h2>Kontakt</h2>
         <p>Instagram: <a href="https://www.instagram.com/hozko_barber/" target="_blank">@hozko_barber</a></p>
     </section>
+
+    <script>
+        const dateInput = document.getElementById("date");
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.min = today;
+        dateInput.value = today;
+
+        const form = document.getElementById("booking-form");
+        const confirmBox = document.getElementById("booking-confirm");
+        const confirmDetails = document.getElementById("confirm-details");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const service = document.getElementById("service").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+
+            const summary = `Služba: ${service} | Dátum: ${date} | Čas: ${time} | Meno: ${name} | Tel.: ${phone}`;
+            confirmDetails.textContent = summary;
+            confirmBox.classList.remove("hidden");
+            localStorage.setItem("hozkoLastBooking", summary);
+        });
+    </script>
 </body>
 </html>
