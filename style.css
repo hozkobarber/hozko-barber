@@ -395,12 +395,7 @@ h1 {
     .time-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
-.bg-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(circle at top, rgba(185, 28, 28, 0.22), transparent 55%), #111111;
+
 }.bg-video {
   position: fixed;
   inset: 0;
