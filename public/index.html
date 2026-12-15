@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sk">
 <head>
     <meta charset="UTF-8">
@@ -184,20 +184,14 @@
         const dayLong = ["Nedeľa", "Pondelok", "Utorok", "Streda", "Štvrtok", "Piatok", "Sobota"];
         const slots = ["15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30"];
 
-        function getBookedSlots() {
-            try {
-                return JSON.parse(localStorage.getItem("hozkoBookedSlots") || "{}");
-            } catch {
-                return {};
-            }
+        let bookedCache = {};
+        async function loadBookedSlots() {
+            const res = await fetch("/api/bookings", { cache: "no-store" });
+            if (!res.ok) throw new Error("load");
+            bookedCache = (await res.json()).booked || {};
+            return bookedCache;
         }
-
-        function saveBookedSlot(dateISO, time) {
-            const data = getBookedSlots();
-            if (!data[dateISO]) data[dateISO] = [];
-            if (!data[dateISO].includes(time)) data[dateISO].push(time);
-            localStorage.setItem("hozkoBookedSlots", JSON.stringify(data));
-        }
+        function getBookedSlots() { return bookedCache; }
 
         function openWizard() {
             mainView.classList.add("hidden");
@@ -286,9 +280,14 @@
         }
 
         // Krok 3: časy
-        function renderTimes() {
+        async function renderTimes() {
             document.getElementById("selected-date-heading").textContent = booking.dateFullTitle;
             const grid = document.getElementById("time-grid");
+            grid.innerHTML = '<p class="hint">Načítavam voľné termíny...</p>';
+            try { await loadBookedSlots(); } catch {
+                grid.innerHTML = '<div class="error-box">Nepodarilo sa načítať obsadené termíny. Skús to prosím znova.</div>';
+                return;
+            }
             grid.innerHTML = "";
             const booked = getBookedSlots()[booking.dateISO] || [];
 
@@ -368,7 +367,22 @@
                 _subject: `Nová rezervácia: ${booking.name} – ${booking.dateFullTitle} ${booking.time}`
             };
 
+            let lock;
             try {
+                const lockRes = await fetch("/api/bookings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ...payload, date: booking.dateISO })
+                });
+                const lockData = await lockRes.json().catch(() => ({}));
+                if (!lockRes.ok) {
+                    if (lockRes.status === 409) {
+                        showError(lockData.message || "Tento termín je už obsadený. Vyber si prosím iný čas.");
+                        return;
+                    }
+                    throw new Error(lockData.message || `Server vrátil chybu (${lockRes.status}).`);
+                }
+                lock = lockData;
                 const response = await fetch(FORMSPREE_URL, {
                     method: "POST",
                     headers: {
@@ -391,11 +405,17 @@
                     throw new Error(detail || `Server vrátil chybu (${response.status}).`);
                 }
 
-                saveBookedSlot(booking.dateISO, booking.time);
                 document.getElementById("details-form").reset();
                 finalConfirmBtn.classList.add("hidden");
                 doneMessage.classList.remove("hidden");
             } catch (err) {
+                if (lock) {
+                    fetch(`/api/bookings/${lock.id}/release`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ releaseToken: lock.releaseToken })
+                    }).catch(() => {});
+                }
                 const reason = err instanceof TypeError
                     ? "Skontroluj pripojenie na internet."
                     : err.message;
