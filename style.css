@@ -418,3 +418,17 @@ h1 {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+.error-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background-color: rgba(225, 45, 57, 0.12);
+    border: 1px solid #e12d39;
+    color: #ffb3b8;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+.white-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
