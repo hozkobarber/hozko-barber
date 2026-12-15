@@ -136,9 +136,10 @@
                 <h2>Potvrdenie rezervácie</h2>
                 <div id="confirm-summary" class="confirm-box"></div>
                 <button type="button" id="final-confirm-btn" class="white-btn">POTVRDIŤ REZERVÁCIU</button>
-                <div id="done-message" class="done-box hidden">
-                    <h3>Termín je potvrdený</h3>
-                    <p>Tvoja rezervácia u Hozko Barber bola uložená.</p>
+                <div id="error-message" class="error-box hidden" role="alert"></div>
+                <div id="done-message" class="done-box hidden" role="status">
+                    <h3>Rezervácia odoslaná</h3>
+                    <p>Ďakujeme! Tvoja rezervácia u Hozko Barber bola úspešne odoslaná. Ozveme sa ti čo najskôr.</p>
                     <button type="button" id="return-home-btn" class="back-btn">SPÄŤ NA DOMOV</button>
                 </div>
             </div>
@@ -318,28 +319,91 @@
             booking.people = document.getElementById("f-people").value;
             booking.note = document.getElementById("f-note").value.trim();
 
+            const esc = (v) => String(v).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
             const summary = document.getElementById("confirm-summary");
             summary.innerHTML = `
                 <div class="sum-row"><span>SLUŽBA</span><strong>${booking.service}</strong></div>
                 <div class="sum-row"><span>DÁTUM</span><strong>${booking.dateFullTitle}</strong></div>
                 <div class="sum-row"><span>ČAS</span><strong>${booking.time}</strong></div>
-                <div class="sum-row"><span>MENO</span><strong>${booking.name}</strong></div>
-                <div class="sum-row"><span>EMAIL</span><strong>${booking.email}</strong></div>
-                <div class="sum-row"><span>TELEFÓN</span><strong>${booking.phone}</strong></div>
-                ${booking.ig ? `<div class="sum-row"><span>INSTAGRAM</span><strong>${booking.ig}</strong></div>` : ""}
+                <div class="sum-row"><span>MENO</span><strong>${esc(booking.name)}</strong></div>
+                <div class="sum-row"><span>EMAIL</span><strong>${esc(booking.email)}</strong></div>
+                <div class="sum-row"><span>TELEFÓN</span><strong>${esc(booking.phone)}</strong></div>
+                ${booking.ig ? `<div class="sum-row"><span>INSTAGRAM</span><strong>${esc(booking.ig)}</strong></div>` : ""}
                 <div class="sum-row"><span>POČET ĽUDÍ</span><strong>${booking.people}</strong></div>
-                ${booking.note ? `<div class="sum-row"><span>POZNÁMKA</span><strong>${booking.note}</strong></div>` : ""}
+                ${booking.note ? `<div class="sum-row"><span>POZNÁMKA</span><strong>${esc(booking.note)}</strong></div>` : ""}
             `;
             document.getElementById("final-confirm-btn").classList.remove("hidden");
             document.getElementById("done-message").classList.add("hidden");
+            document.getElementById("error-message").classList.add("hidden");
             goToStep(5);
         });
 
-        // Krok 5: potvrdenie
-        document.getElementById("final-confirm-btn").addEventListener("click", () => {
-            saveBookedSlot(booking.dateISO, booking.time);
-            document.getElementById("final-confirm-btn").classList.add("hidden");
-            document.getElementById("done-message").classList.remove("hidden");
+        // Krok 5: potvrdenie – odoslanie rezervácie cez Formspree
+        const FORMSPREE_URL = "https://formspree.io/f/mjyrrzwn";
+        const finalConfirmBtn = document.getElementById("final-confirm-btn");
+        const errorMessage = document.getElementById("error-message");
+        const doneMessage = document.getElementById("done-message");
+
+        function showError(text) {
+            errorMessage.textContent = text;
+            errorMessage.classList.remove("hidden");
+        }
+
+        finalConfirmBtn.addEventListener("click", async () => {
+            errorMessage.classList.add("hidden");
+            finalConfirmBtn.disabled = true;
+            finalConfirmBtn.textContent = "ODOSIELAM...";
+
+            const payload = {
+                name: booking.name,
+                email: booking.email,
+                phone: booking.phone,
+                ig: booking.ig,
+                people: booking.people,
+                note: booking.note,
+                service: booking.service,
+                date: booking.dateFullTitle,
+                dateISO: booking.dateISO,
+                time: booking.time,
+                _subject: `Nová rezervácia: ${booking.name} – ${booking.dateFullTitle} ${booking.time}`
+            };
+
+            try {
+                const response = await fetch(FORMSPREE_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    let detail = "";
+                    try {
+                        const data = await response.json();
+                        if (data && Array.isArray(data.errors)) {
+                            detail = data.errors.map(err => err.message).join(" ");
+                        }
+                    } catch {
+                        // odpoveď nie je JSON – použijeme všeobecnú hlášku
+                    }
+                    throw new Error(detail || `Server vrátil chybu (${response.status}).`);
+                }
+
+                saveBookedSlot(booking.dateISO, booking.time);
+                document.getElementById("details-form").reset();
+                finalConfirmBtn.classList.add("hidden");
+                doneMessage.classList.remove("hidden");
+            } catch (err) {
+                const reason = err instanceof TypeError
+                    ? "Skontroluj pripojenie na internet."
+                    : err.message;
+                showError(`Rezerváciu sa nepodarilo odoslať. ${reason} Skús to prosím znova alebo nám napíš na Instagram @hozko_barber.`);
+            } finally {
+                finalConfirmBtn.disabled = false;
+                finalConfirmBtn.textContent = "POTVRDIŤ REZERVÁCIU";
+            }
         });
 
         document.getElementById("return-home-btn").addEventListener("click", closeWizard);
