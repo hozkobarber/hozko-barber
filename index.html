@@ -1,332 +1,455 @@
 ﻿<!DOCTYPE html>
 <html lang="sk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HOZKO BARBER | Rezervácia</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hozko Barber | Precízny strih a brada</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #d4af37;
+      --accent-hover: #b8962e;
+      --border: #2a2a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 15, 15, 0.95);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 90px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #000;
+      padding: 14px 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    section {
+      padding: 70px 8%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .price-list {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .price-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-item h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .price-item p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .price-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .photo-placeholder {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .booking-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      background: #121212;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .slot-btn {
+      padding: 10px;
+      background: #121212;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .slot-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    #status-message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-    <nav class="topbar">
-        <a href="#domov" class="logo-box" id="nav-home-logo">HB</a>
-        <div class="nav-links">
-            <a href="#domov" id="nav-home">DOMOV</a>
-            <a href="#rezervacia" id="nav-book">REZERVÁCIA</a>
-            <a href="#kontakt" id="nav-contact">KONTAKT</a>
-        </div>
+
+  <header>
+    <div class="logo">Hozko<span>Barber</span></div>
+    <nav>
+      <a href="#cennik">Cenník</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#rezervacia">Rezervácia</a>
     </nav>
+  </header>
 
-    <div id="main-view">
-        <header id="domov" class="hero">
-            <span class="kicker">BARBER SHOP</span>
-            <h1>HOZKO<br>BARBER</h1>
-            <p class="subline">PRECÍZNY STRIH & BRADA</p>
-            <button type="button" id="start-booking-btn" class="hero-btn">REZERVOVAŤ SA</button>
-        </header>
+  <div class="hero">
+    <h1>Precízny strih <span>&amp; brada</span></h1>
+    <p>Moderný pánsky strih a úprava brady. Vyber si službu, voľný termín a príď sa dať do poriadku.</p>
+    <a href="#rezervacia" class="btn" id="start-booking-btn">Rezervovať sa</a>
+  </div>
 
-        <section id="kontakt" class="section">
-            <h2>Kontakt</h2>
-            <p>Instagram: <a href="https://www.instagram.com/hozko_barber/" target="_blank">@hozko_barber</a></p>
-        </section>
-    </div>
-
-    <section id="booking-wizard" class="wizard-wrapper hidden">
-        <div class="wizard-container">
-            <div class="stepper" id="stepper">
-                <div class="step-item active" data-step="1">
-                    <div class="step-bar"></div>
-                    <span class="step-num">01</span>
-                    <span class="step-label">SERVICE</span>
-                </div>
-                <div class="step-item" data-step="2">
-                    <div class="step-bar"></div>
-                    <span class="step-num">02</span>
-                    <span class="step-label">DATE</span>
-                </div>
-                <div class="step-item" data-step="3">
-                    <div class="step-bar"></div>
-                    <span class="step-num">03</span>
-                    <span class="step-label">TIME</span>
-                </div>
-                <div class="step-item" data-step="4">
-                    <div class="step-bar"></div>
-                    <span class="step-num">04</span>
-                    <span class="step-label">DETAILS</span>
-                </div>
-                <div class="step-item" data-step="5">
-                    <div class="step-bar"></div>
-                    <span class="step-num">05</span>
-                    <span class="step-label">CONFIRM</span>
-                </div>
-            </div>
-
-            <button type="button" id="back-btn" class="back-btn">← SPÄŤ</button>
-
-            <!-- KROK 1: SERVICE -->
-            <div id="step-1" class="step-panel">
-                <div class="step-kicker">01 — SERVICE</div>
-                <h2>Vyber si službu</h2>
-                <div class="service-list">
-                    <button type="button" class="service-card" data-service="Strih">
-                        <span class="service-icon">💈</span>
-                        <span class="service-name">Strih</span>
-                    </button>
-                    <button type="button" class="service-card" data-service="Strih s nožnicami">
-                        <span class="service-icon">✂️</span>
-                        <span class="service-name">Strih s nožnicami</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- KROK 2: DATE -->
-            <div id="step-2" class="step-panel hidden">
-                <div class="step-kicker">02 — DATE</div>
-                <h2>Vyber si dátum</h2>
-                <div id="date-strip" class="date-strip"></div>
-            </div>
-
-            <!-- KROK 3: TIME -->
-            <div id="step-3" class="step-panel hidden">
-                <div class="step-kicker">03 — TIME</div>
-                <h2 id="selected-date-heading">Dátum</h2>
-                <div id="time-grid" class="time-grid"></div>
-            </div>
-
-            <!-- KROK 4: DETAILS -->
-            <div id="step-4" class="step-panel hidden">
-                <div class="step-kicker">04 — DETAILS</div>
-                <h2>Tvoje údaje</h2>
-                <form id="details-form" class="details-form">
-                    <label for="f-name">MENO</label>
-                    <input type="text" id="f-name" placeholder="Tvoje meno" required>
-
-                    <label for="f-email">EMAIL</label>
-                    <input type="email" id="f-email" placeholder="tvoj@email.com" required>
-
-                    <label for="f-phone">TELEFÓNNE ČÍSLO</label>
-                    <input type="tel" id="f-phone" placeholder="+421" required>
-
-                    <label for="f-ig">INSTAGRAM</label>
-                    <input type="text" id="f-ig" placeholder="@tvoj_ucet">
-
-                    <label for="f-people">POČET ĽUDÍ NA TENTO TERMÍN</label>
-                    <select id="f-people">
-                        <option value="1 osoba">1 osoba</option>
-                        <option value="2 osoby">2 osoby</option>
-                        <option value="3 osoby">3 osoby</option>
-                    </select>
-                    <small class="hint">Ak prídete viacerí naraz, zapíšte sa všetci na jeden termín.</small>
-
-                    <label for="f-note">POZNÁMKA (NEPOVINNÉ)</label>
-                    <textarea id="f-note" rows="3" placeholder="napr. strih číslo 2 po stranách..."></textarea>
-
-                    <button type="submit" class="white-btn">POKRAČOVAŤ →</button>
-                </form>
-            </div>
-
-            <!-- KROK 5: CONFIRM -->
-            <div id="step-5" class="step-panel hidden">
-                <div class="step-kicker">05 — CONFIRM</div>
-                <h2>Potvrdenie rezervácie</h2>
-                <div id="confirm-summary" class="confirm-box"></div>
-                <button type="button" id="final-confirm-btn" class="white-btn">POTVRDIŤ REZERVÁCIU</button>
-                <div id="done-message" class="done-box hidden">
-                    <h3>Termín je potvrdený</h3>
-                    <p>Tvoja rezervácia u Hozko Barber bola uložená.</p>
-                    <button type="button" id="return-home-btn" class="back-btn">SPÄŤ NA DOMOV</button>
-                </div>
-            </div>
+  <section id="cennik">
+    <h2 class="section-title">Cenník <span>služieb</span></h2>
+    <div class="price-list">
+      <div class="price-item">
+        <div>
+          <h3>Strih</h3>
+          <p>Klasický alebo moderný pánsky strih (fade / nožnice)</p>
         </div>
-    </section>
+        <div class="price-value">7 €</div>
+      </div>
 
-    <script>
-        const mainView = document.getElementById("main-view");
-        const wizard = document.getElementById("booking-wizard");
-        const backBtn = document.getElementById("back-btn");
-        const stepItems = document.querySelectorAll(".step-item");
-        const panels = [1, 2, 3, 4, 5].map(n => document.getElementById(`step-${n}`));
+      <div class="price-item">
+        <div>
+          <h3>Úprava brady</h3>
+          <p>Tvarovanie a úprava brady do čistých línií</p>
+        </div>
+        <div class="price-value">5 €</div>
+      </div>
 
-        let currentStep = 1;
-        const booking = {
-            service: "",
-            dateISO: "",
-            dateLabel: "",
-            dateFullTitle: "",
-            time: "",
-            name: "",
-            email: "",
-            phone: "",
-            ig: "",
-            people: "1 osoba",
-            note: ""
-        };
+      <div class="price-item">
+        <div>
+          <h3>Strih + brada</h3>
+          <p>Kompletný balík strihu a úpravy brady</p>
+        </div>
+        <div class="price-value">10 €</div>
+      </div>
+    </div>
+  </section>
 
-        const dayShort = ["NE", "PO", "UT", "ST", "ŠT", "PI", "SO"];
-        const dayLong = ["Nedeľa", "Pondelok", "Utorok", "Streda", "Štvrtok", "Piatok", "Sobota"];
-        const slots = ["15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30"];
+  <section id="galeria">
+    <h2 class="section-title">Moja <span>práca</span></h2>
+    <div class="gallery-grid">
+      <div class="photo-placeholder">Miesto pre fotku 1<br>(doplníme neskôr)</div>
+      <div class="photo-placeholder">Miesto pre fotku 2<br>(doplníme neskôr)</div>
+      <div class="photo-placeholder">Miesto pre fotku 3<br>(doplníme neskôr)</div>
+      <div class="photo-placeholder">Miesto pre fotku 4<br>(doplníme neskôr)</div>
+    </div>
+  </section>
 
-        function getBookedSlots() {
-            try {
-                return JSON.parse(localStorage.getItem("hozkoBookedSlots") || "{}");
-            } catch {
-                return {};
-            }
+  <section id="rezervacia">
+    <h2 class="section-title">Online <span>rezervácia</span></h2>
+    <div class="booking-box">
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="service">Vyber službu</label>
+          <select id="service" name="service" required>
+            <option value="Strih - 7€">Strih – 7 €</option>
+            <option value="Úprava brady - 5€">Úprava brady – 5 €</option>
+            <option value="Strih + brada - 10€">Strih + brada – 10 €</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Vyber dátum</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <div class="form-group">
+          <label>Vyber čas (každých 40 min, 10:00 – 14:00)</label>
+          <div class="time-slots" id="time-slots">
+            <button type="button" class="slot-btn" data-time="10:00">10:00</button>
+            <button type="button" class="slot-btn" data-time="10:40">10:40</button>
+            <button type="button" class="slot-btn" data-time="11:20">11:20</button>
+            <button type="button" class="slot-btn" data-time="12:00">12:00</button>
+            <button type="button" class="slot-btn" data-time="12:40">12:40</button>
+            <button type="button" class="slot-btn" data-time="13:20">13:20</button>
+            <button type="button" class="slot-btn" data-time="14:00">14:00</button>
+          </div>
+          <input type="hidden" id="selected-time" name="time" required />
+        </div>
+
+        <div class="form-group">
+          <label for="name">Meno a priezvisko</label>
+          <input type="text" id="name" name="name" placeholder="Tvoje meno" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Telefónne číslo</label>
+          <input type="tel" id="phone" name="phone" placeholder="09xx xxx xxx" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="tvoj@email.sk" required />
+        </div>
+
+        <div class="form-group">
+          <label for="ig">Instagram (voliteľné)</label>
+          <input type="text" id="ig" name="ig" placeholder="@tvoj_ig" />
+        </div>
+
+        <div class="form-group">
+          <label for="note">Poznámka (voliteľné)</label>
+          <textarea id="note" name="note" rows="3" placeholder="Napríklad typ strihu..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Potvrdiť rezerváciu</button>
+        <div id="status-message"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2027 Hozko Barber. Všetky práva vyhradené.</p>
+  </footer>
+
+  <script>
+    const slotButtons = document.querySelectorAll('.slot-btn');
+    const selectedTimeInput = document.getElementById('selected-time');
+
+    slotButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        slotButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTimeInput.value = btn.getAttribute('data-time');
+      });
+    });
+
+    const FORMSPREE_URL = "https://formspree.io/f/mjyrrzwn";
+
+    const form = document.getElementById('booking-form');
+    const statusMsg = document.getElementById('status-message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!selectedTimeInput.value) {
+        statusMsg.style.color = "#ff6b6b";
+        statusMsg.textContent = "Prosím, vyber si čas rezervácie.";
+        return;
+      }
+
+      const booking = {
+        service: document.getElementById('service').value,
+        date: document.getElementById('date').value,
+        time: selectedTimeInput.value,
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        ig: document.getElementById('ig').value,
+        note: document.getElementById('note').value
+      };
+
+      statusMsg.style.color = "#d4af37";
+      statusMsg.textContent = "Odosielam rezerváciu...";
+
+      try {
+        const response = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(booking)
+        });
+
+        if (response.ok) {
+          statusMsg.style.color = "#4ade80";
+          statusMsg.textContent = "Rezervácia bola úspešne odoslaná! Ozvem sa ti.";
+          form.reset();
+          slotButtons.forEach(b => b.classList.remove('active'));
+          selectedTimeInput.value = "";
+        } else {
+          statusMsg.style.color = "#ff6b6b";
+          statusMsg.textContent = "Nepodarilo sa odoslať. Skús to znova.";
         }
+      } catch (error) {
+        statusMsg.style.color = "#ff6b6b";
+        statusMsg.textContent = "Chyba pripojenia. Skontroluj internet a skús znova.";
+      }
+    });
+  </script>
 
-        function saveBookedSlot(dateISO, time) {
-            const data = getBookedSlots();
-            if (!data[dateISO]) data[dateISO] = [];
-            if (!data[dateISO].includes(time)) data[dateISO].push(time);
-            localStorage.setItem("hozkoBookedSlots", JSON.stringify(data));
-        }
-
-        function openWizard() {
-            mainView.classList.add("hidden");
-            wizard.classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            goToStep(1);
-        }
-
-        function closeWizard() {
-            wizard.classList.add("hidden");
-            mainView.classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function goToStep(step) {
-            currentStep = step;
-            panels.forEach((p, idx) => {
-                p.classList.toggle("hidden", idx + 1 !== step);
-            });
-            stepItems.forEach((item, idx) => {
-                item.classList.toggle("active", idx + 1 <= step);
-            });
-            backBtn.textContent = step === 1 ? "← DOMOV" : "← SPÄŤ";
-        }
-
-        document.getElementById("start-booking-btn").addEventListener("click", openWizard);
-        document.getElementById("nav-book").addEventListener("click", (e) => {
-            e.preventDefault();
-            openWizard();
-        });
-        document.getElementById("nav-home").addEventListener("click", () => {
-            if (!mainView.classList.contains("hidden")) return;
-            closeWizard();
-        });
-        document.getElementById("nav-home-logo").addEventListener("click", () => {
-            if (!mainView.classList.contains("hidden")) return;
-            closeWizard();
-        });
-        document.getElementById("nav-contact").addEventListener("click", () => {
-            closeWizard();
-        });
-
-        backBtn.addEventListener("click", () => {
-            if (currentStep > 1) {
-                goToStep(currentStep - 1);
-            } else {
-                closeWizard();
-            }
-        });
-
-        // Krok 1: výber služby
-        document.querySelectorAll(".service-card").forEach(btn => {
-            btn.addEventListener("click", () => {
-                booking.service = btn.dataset.service;
-                renderDates();
-                goToStep(2);
-            });
-        });
-
-        // Krok 2: generovanie dní (najbližších 14 dní)
-        function renderDates() {
-            const strip = document.getElementById("date-strip");
-            strip.innerHTML = "";
-            const base = new Date();
-            for (let i = 0; i < 14; i++) {
-                const d = new Date(base);
-                d.setDate(base.getDate() + i);
-                const iso = d.toISOString().split("T")[0];
-                const shortDay = dayShort[d.getDay()];
-                const longDay = dayLong[d.getDay()];
-                const dateNum = `${d.getDate()}.${d.getMonth() + 1}.`;
-
-                const card = document.createElement("button");
-                card.type = "button";
-                card.className = "date-card" + (booking.dateISO === iso ? " selected" : "");
-                card.innerHTML = `<span class="d-day">${shortDay}</span><span class="d-num">${dateNum}</span>`;
-                card.addEventListener("click", () => {
-                    booking.dateISO = iso;
-                    booking.dateLabel = `${shortDay} ${dateNum}`;
-                    booking.dateFullTitle = `${longDay}, ${dateNum}`;
-                    renderTimes();
-                    goToStep(3);
-                });
-                strip.appendChild(card);
-            }
-        }
-
-        // Krok 3: časy
-        function renderTimes() {
-            document.getElementById("selected-date-heading").textContent = booking.dateFullTitle;
-            const grid = document.getElementById("time-grid");
-            grid.innerHTML = "";
-            const booked = getBookedSlots()[booking.dateISO] || [];
-
-            slots.forEach(t => {
-                const isBooked = booked.includes(t);
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "time-card" + (isBooked ? " booked" : "");
-                btn.disabled = isBooked;
-                btn.innerHTML = `<span class="t-val">${t}</span><span class="t-status">${isBooked ? "OBSADENÉ" : "VOĽNÉ"}</span>`;
-                if (!isBooked) {
-                    btn.addEventListener("click", () => {
-                        booking.time = t;
-                        goToStep(4);
-                    });
-                }
-                grid.appendChild(btn);
-            });
-        }
-
-        // Krok 4: formulár údajov
-        document.getElementById("details-form").addEventListener("submit", (e) => {
-            e.preventDefault();
-            booking.name = document.getElementById("f-name").value.trim();
-            booking.email = document.getElementById("f-email").value.trim();
-            booking.phone = document.getElementById("f-phone").value.trim();
-            booking.ig = document.getElementById("f-ig").value.trim();
-            booking.people = document.getElementById("f-people").value;
-            booking.note = document.getElementById("f-note").value.trim();
-
-            const summary = document.getElementById("confirm-summary");
-            summary.innerHTML = `
-                <div class="sum-row"><span>SLUŽBA</span><strong>${booking.service}</strong></div>
-                <div class="sum-row"><span>DÁTUM</span><strong>${booking.dateFullTitle}</strong></div>
-                <div class="sum-row"><span>ČAS</span><strong>${booking.time}</strong></div>
-                <div class="sum-row"><span>MENO</span><strong>${booking.name}</strong></div>
-                <div class="sum-row"><span>EMAIL</span><strong>${booking.email}</strong></div>
-                <div class="sum-row"><span>TELEFÓN</span><strong>${booking.phone}</strong></div>
-                ${booking.ig ? `<div class="sum-row"><span>INSTAGRAM</span><strong>${booking.ig}</strong></div>` : ""}
-                <div class="sum-row"><span>POČET ĽUDÍ</span><strong>${booking.people}</strong></div>
-                ${booking.note ? `<div class="sum-row"><span>POZNÁMKA</span><strong>${booking.note}</strong></div>` : ""}
-            `;
-            document.getElementById("final-confirm-btn").classList.remove("hidden");
-            document.getElementById("done-message").classList.add("hidden");
-            goToStep(5);
-        });
-
-        // Krok 5: potvrdenie
-        document.getElementById("final-confirm-btn").addEventListener("click", () => {
-            saveBookedSlot(booking.dateISO, booking.time);
-            document.getElementById("final-confirm-btn").classList.add("hidden");
-            document.getElementById("done-message").classList.remove("hidden");
-        });
-
-        document.getElementById("return-home-btn").addEventListener("click", closeWizard);
-    </script>
-</body><video class="bg-video" autoplay muted loop playsinline>
-  <source src="pozadie.mp4" type="video/mp4">
-</video>
+</body>
 </html>
